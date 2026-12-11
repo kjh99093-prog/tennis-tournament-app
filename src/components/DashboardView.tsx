@@ -2,6 +2,7 @@ import React, { useMemo, useState } from 'react';
 import { useApp } from '../context/AppContext';
 import { useLanguage } from '../i18n/LanguageContext';
 import { TournamentCard } from './TournamentCard';
+import { getVancouverToday } from '../utils/tournamentDate';
 import {
   Search,
   SlidersHorizontal,
@@ -246,7 +247,7 @@ export const DashboardView: React.FC = () => {
       .filter((t) => {
         // Dashboard discovery shows only dated tournaments that are still upcoming or in progress.
         // Past events remain available in a user's saved history/notes, not the default discovery list.
-        const today = new Date().toISOString().slice(0, 10);
+        const today = getVancouverToday();
         if (!t.startDate || !t.endDate || t.endDate < today) return false;
 
         // Filter by Junior / Adult category
@@ -307,9 +308,16 @@ export const DashboardView: React.FC = () => {
   }, [scoredTournaments, category, selectedCountry, selectedProvince, selectedCity, selectedSurface, selectedAge, selectedLevel, searchQuery, sortBy]);
 
   const recommendedTournament = useMemo(() => {
-    const today = new Date().toISOString().slice(0, 10);
+    const today = getVancouverToday();
     return scoredTournaments
-      .filter((t: any) => t.profileEligible && t.fitScoreAvailable && (!t.startDate || t.endDate >= today))
+      // Recommendations must have confirmed event dates and cannot have a passed entry deadline.
+      .filter((t: any) =>
+        t.profileEligible &&
+        t.fitScoreAvailable &&
+        Boolean(t.startDate && t.endDate) &&
+        t.endDate >= today &&
+        (!t.entryDeadline || t.entryDeadline >= today)
+      )
       .filter((t: any) => category === 'junior' ? t.category !== 'adult' : t.category !== 'junior')
       .sort((a: any, b: any) => b.fitScore - a.fitScore || String(a.startDate || '9999').localeCompare(String(b.startDate || '9999')))[0];
   }, [scoredTournaments, category]);
@@ -358,7 +366,7 @@ export const DashboardView: React.FC = () => {
                   <div className="min-w-0 flex-1">
                     <h2 className="best-fit-title text-base sm:text-lg font-extrabold leading-snug">{recommendedTournament.title}</h2>
                     <p className="best-fit-meta mt-1.5 text-sm">{[recommendedTournament.city, recommendedTournament.stateProvince].filter(Boolean).join(', ')}</p>
-                    <p className="best-fit-date mt-2 text-xs">{recommendedTournament.startDate || t('dates')}: {recommendedTournament.startDate || '—'}</p>
+                    <p className="best-fit-date mt-2 text-xs">{t('dates')}: {recommendedTournament.startDate} ~ {recommendedTournament.endDate}</p>
                   </div>
                   <div className="shrink-0 rounded-xl border border-[#D5FA63]/40 bg-[#D5FA63] px-3 py-2 text-center text-[#151F24]">
                     <span className="block text-2xl font-black">{recommendedTournament.fitScore}%</span>
