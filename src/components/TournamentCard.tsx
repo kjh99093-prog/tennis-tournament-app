@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { Tournament } from '../types';
 import { useApp } from '../context/AppContext';
 import { useLanguage } from '../i18n/LanguageContext';
+import { getVancouverToday, daysBetweenISODateStrings } from '../utils/tournamentDate';
 import {
   Calendar,
   MapPin,
@@ -33,13 +34,13 @@ export const TournamentCard: React.FC<TournamentCardProps> = ({ tournament }) =>
   const hasCalculatedFit = (tournament as Tournament & { fitScoreAvailable?: boolean }).fitScoreAvailable ?? !tournament.id.startsWith('real-');
   const locationLabel = [tournament.venueName, tournament.city, tournament.stateProvince].filter(Boolean).join(', ');
 
-  // Compute days until deadline
-  const today = new Date();
-  const deadlineDate = tournament.entryDeadline ? new Date(tournament.entryDeadline) : null;
-  const diffTime = deadlineDate ? deadlineDate.getTime() - today.getTime() : Number.NaN;
-  const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
+  // Compare calendar dates in Vancouver time (not UTC timestamps or elapsed hours).
+  const today = getVancouverToday();
+  const diffDays = tournament.entryDeadline
+    ? daysBetweenISODateStrings(today, tournament.entryDeadline)
+    : Number.NaN;
 
-  const isDeadlineSoon = diffDays > 0 && diffDays <= 7;
+  const isDeadlineSoon = diffDays >= 0 && diffDays <= 7;
   const isDeadlinePassed = diffDays < 0;
 
   // Fit score badge color and styling
