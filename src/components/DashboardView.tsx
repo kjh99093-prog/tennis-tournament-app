@@ -241,7 +241,20 @@ export const DashboardView: React.FC = () => {
     ];
   }, [category]);
 
-  const scoredTournaments = useMemo(() => tournaments.map((tournament) => calculateProfileFit(tournament, playerProfile, category)), [tournaments, playerProfile, category]);
+  const inferredCategory = useMemo(() => {
+    const ageText = String(playerProfile.ageGroup || '').trim().toUpperCase();
+    const juniorDivision = ageText.match(/\bU\s*(\d{1,2})\b/);
+    const numericAge = ageText.match(/\b(\d{1,2})\b/);
+    if (juniorDivision) return 'junior';
+    if (/\b(ADULT|OPEN|SENIOR)\b/.test(ageText)) return 'adult';
+    if (numericAge) return Number(numericAge[1]) >= 18 ? 'adult' : 'junior';
+    return category;
+  }, [playerProfile.ageGroup, category]);
+
+  const scoredTournaments = useMemo(
+    () => tournaments.map((tournament) => calculateProfileFit(tournament, playerProfile, inferredCategory)),
+    [tournaments, playerProfile, inferredCategory]
+  );
 
   const filteredTournaments = useMemo(() => {
     return scoredTournaments
@@ -331,9 +344,9 @@ export const DashboardView: React.FC = () => {
         !/registration\\s+closed|entries\\s+closed|closed\\s+for\\s+registration/i.test(String(t.title || '')) &&
         t.endDate >= t.startDate
       )
-      .filter((t: any) => category === 'junior' ? t.category !== 'adult' : t.category !== 'junior')
+      .filter((t: any) => inferredCategory === 'junior' ? t.category !== 'adult' : t.category !== 'junior')
       .sort((a: any, b: any) => b.fitScore - a.fitScore || String(a.startDate || '9999').localeCompare(String(b.startDate || '9999')))[0];
-  }, [scoredTournaments, category]);
+  }, [scoredTournaments, inferredCategory]);
 
   const profileName = String(playerProfile.name || '').trim();
   const showWelcome = Boolean(profileName && !( ['leo zhang', 'your name', ''] as string[]).includes(profileName.toLowerCase()));
