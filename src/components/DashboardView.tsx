@@ -149,7 +149,8 @@ export const DashboardView: React.FC = () => {
     setSelectedLevel,
     sortBy,
     setSortBy,
-    openTournamentModal
+    openTournamentModal,
+    setActiveTab
   } = useApp();
   const { t } = useLanguage();
 
@@ -347,43 +348,57 @@ export const DashboardView: React.FC = () => {
 
   return (
     <div className="space-y-4 pb-20">
-      {showWelcome && (
-        <section className="space-y-4">
+      <section className="space-y-4">
+        {showWelcome && (
           <div className="px-1 pt-1">
             <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#D5FA63]">AURA TENNIS</p>
             <h1 className="mt-1 text-2xl sm:text-3xl font-extrabold tracking-tight text-[#F3F5F0]">{t('welcome_player', { name: profileName })}</h1>
             <p className="mt-1 text-sm text-[#B7C4BE]">{t('welcome_subtitle')}</p>
           </div>
-          {recommendedTournament && (
-            <div className="best-fit-panel rounded-2xl p-3.5 sm:p-4 shadow-lg">
-              <div className="best-fit-heading mb-3 flex items-center gap-2 pb-3">
-                <span className="best-fit-icon flex h-9 w-9 items-center justify-center rounded-xl">✦</span>
-                <div>
-                  <p className="best-fit-eyebrow text-[11px] uppercase tracking-[0.14em] font-extrabold">BEST FIT FOR YOU</p>
-                  <p className="best-fit-subtitle mt-0.5 text-xs">Recommended tournament</p>
+        )}
+        {recommendedTournament ? (
+          <div className="best-fit-panel rounded-2xl p-3.5 sm:p-4 shadow-lg">
+            <div className="best-fit-heading mb-3 flex items-center gap-2 pb-3">
+              <span className="best-fit-icon flex h-9 w-9 items-center justify-center rounded-xl">✦</span>
+              <div>
+                <p className="best-fit-eyebrow text-[11px] uppercase tracking-[0.14em] font-extrabold">BEST FIT FOR YOU</p>
+                <p className="best-fit-subtitle mt-0.5 text-xs">Recommended tournament</p>
+              </div>
+            </div>
+            <button type="button" onClick={() => openTournamentModal(recommendedTournament)} className="best-fit-event w-full text-left rounded-xl p-4 transition-colors">
+              <div className="flex items-start justify-between gap-3">
+                <div className="min-w-0 flex-1">
+                  <h2 className="best-fit-title text-base sm:text-lg font-extrabold leading-snug">{recommendedTournament.title}</h2>
+                  <p className="best-fit-meta mt-1.5 text-sm">{[recommendedTournament.city, recommendedTournament.stateProvince].filter(Boolean).join(', ')}</p>
+                  <p className="best-fit-date mt-2 text-xs">{t('dates')}: {recommendedTournament.startDate} ~ {recommendedTournament.endDate}</p>
+                </div>
+                <div className="shrink-0 rounded-xl border border-[#D5FA63]/40 bg-[#D5FA63] px-3 py-2 text-center text-[#151F24]">
+                  <span className="block text-2xl font-black">{recommendedTournament.fitScore}%</span>
+                  <span className="text-[10px] font-extrabold uppercase">{t('fit_score')}</span>
                 </div>
               </div>
-              <button type="button" onClick={() => openTournamentModal(recommendedTournament)} className="best-fit-event w-full text-left rounded-xl p-4 transition-colors">
-                <div className="flex items-start justify-between gap-3">
-                  <div className="min-w-0 flex-1">
-                    <h2 className="best-fit-title text-base sm:text-lg font-extrabold leading-snug">{recommendedTournament.title}</h2>
-                    <p className="best-fit-meta mt-1.5 text-sm">{[recommendedTournament.city, recommendedTournament.stateProvince].filter(Boolean).join(', ')}</p>
-                    <p className="best-fit-date mt-2 text-xs">{t('dates')}: {recommendedTournament.startDate} ~ {recommendedTournament.endDate}</p>
-                  </div>
-                  <div className="shrink-0 rounded-xl border border-[#D5FA63]/40 bg-[#D5FA63] px-3 py-2 text-center text-[#151F24]">
-                    <span className="block text-2xl font-black">{recommendedTournament.fitScore}%</span>
-                    <span className="text-[10px] font-extrabold uppercase">{t('fit_score')}</span>
-                  </div>
-                </div>
-                <p className="best-fit-link mt-3 text-xs font-bold">{t('view_details')} →</p>
-              </button>
+              <p className="best-fit-link mt-3 text-xs font-bold">{t('view_details')} →</p>
+            </button>
+          </div>
+        ) : (
+          <div className="best-fit-panel rounded-2xl p-4 sm:p-5">
+            <div className="best-fit-heading flex items-center gap-2">
+              <span className="best-fit-icon flex h-9 w-9 items-center justify-center rounded-xl">✦</span>
+              <div>
+                <p className="best-fit-eyebrow text-[11px] uppercase tracking-[0.14em] font-extrabold">RECOMMENDATIONS</p>
+                <p className="best-fit-subtitle mt-0.5 text-xs">No suitable upcoming tournament found</p>
+              </div>
             </div>
-          )}
-        </section>
-      )}
+            <p className="mt-3 text-sm text-[#F3F5F0]">추천 경기가 없습니다. 프로필 설정을 확인해주세요.</p>
+            <button type="button" onClick={() => setActiveTab('profile')} className="mt-3 rounded-xl bg-[#D5FA63] px-4 py-2.5 text-sm font-bold text-[#151F24] hover:brightness-95 transition">
+              Check Profile Settings
+            </button>
+          </div>
+        )}
+      </section>
 
       {/* Clear visual break between the recommendation and tournament discovery tools */}
-      {showWelcome && recommendedTournament && (
+      {recommendedTournament && (
         <div aria-hidden="true" className="my-2 border-t border-[#354740]" />
       )}
 
