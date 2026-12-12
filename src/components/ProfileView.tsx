@@ -124,8 +124,21 @@ export const ProfileView: React.FC<{ onLogout: () => Promise<void> | void }> = (
               <User className="w-4 h-4 text-[#D5FA63]" />
               <span>{t('profile_title')}</span>
             </h3>
+          </div>
 
-            <div className="space-y-2">
+          <div className="bg-[#20352F] border border-[#D5FA63]/50 rounded-2xl p-4 md:p-5 space-y-3">
+            <div className="flex items-center justify-between gap-3">
+              <div>
+                <h3 className="text-sm font-extrabold text-[#F3F5F0]">
+                  {t('category_selector_label')}
+                </h3>
+                <p className="text-[11px] text-[#AAB9B3] mt-1">
+                  {t('profile_category_help')}
+                </p>
+              </div>
+              <span className="text-lg" aria-hidden="true">🎾</span>
+            </div>
+            <div className="grid grid-cols-2 gap-2">
               <label className="text-xs text-[#AAB9B3] font-semibold block">
                 {t('category_selector_label')}
               </label>
@@ -145,12 +158,10 @@ export const ProfileView: React.FC<{ onLogout: () => Promise<void> | void }> = (
                     {t(option === 'adult' ? 'category_adult' : 'category_junior')}
                   </button>
                 ))}
-              </div>
-              <p className="text-[11px] text-[#AAB9B3]">
-                {t('profile_category_help')}
-              </p>
             </div>
+          </div>
 
+          <div className="bg-[#20352F] border border-[#354740] rounded-2xl p-4 md:p-5 space-y-4">
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
               {/* Name */}
               <div className="space-y-1">
