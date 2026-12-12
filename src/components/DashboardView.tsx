@@ -323,7 +323,7 @@ export const DashboardView: React.FC = () => {
         Boolean(t.startDate && t.endDate) &&
         // Recommendations are for tournaments that have not started yet.
         // In-progress events remain discoverable in the tournament list, but are not "upcoming" recommendations.
-        t.startDate >= today &&
+        t.startDate > today &&
         // A missing deadline is unknown, not an automatic reason to hide the event.
         // Only exclude the event when a known deadline has already passed.
         (!String(t.entryDeadline || '').trim() || String(t.entryDeadline).trim() >= today)
