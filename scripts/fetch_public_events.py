@@ -9,7 +9,7 @@ import json
 import re
 from datetime import date, datetime, timezone
 from pathlib import Path
-from urllib.parse import urljoin
+from urllib.parse import urljoin, urlparse, parse_qs
 
 import requests
 from bs4 import BeautifulSoup
@@ -54,6 +54,26 @@ DATE_PATTERNS = [
     # ITF calendar format: "28 Sep to 03 Oct 2026".
     re.compile(r"\b(\d{1,2})\s+(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Sept|Oct|Nov|Dec)[a-z]*\s*(?:to|[-–—])\s*(\d{1,2})\s+(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Sept|Oct|Nov|Dec)[a-z]*\s+(20\d{2})\b", re.I)
 ]
+
+def is_event_detail_url(url):
+    """Reject generic calendars, login pages, and registration-only links."""
+    parsed = urlparse(url or "")
+    host = parsed.netloc.lower()
+    path = parsed.path.rstrip("/")
+    if host.endswith("tennisbc.org"):
+        return bool(re.match(r"^/events?/[^/]+$", path, re.I))
+    if host.endswith("itftennis.com"):
+        return bool(re.match(r"^/en/tournament/[^/]+/[^/]+/20\\d{2}/[^/]+$", path, re.I))
+    if host.endswith("playtennis.usta.com"):
+        return bool(re.match(r"^/(?:competitions/USTA/Tournaments/overview|USTA/Tournaments/events)/[0-9a-f-]{20,}$", path, re.I))
+    if host.endswith("utrsports.net"):
+        return bool(re.match(r"^/events/\\d+$", path, re.I))
+    if host.endswith("tournamentsoftware.com"):
+        if re.match(r"^/sport/tournament\\.aspx$", path, re.I):
+            return bool(parse_qs(parsed.query).get("id"))
+        if re.match(r"^/box-ladder/[0-9a-f-]{30,}$", path, re.I):
+            return True
+    return False
 
 def clean(value):
     return re.sub(r"\s+", " ", value or "").strip()
@@ -207,9 +227,11 @@ def parse_event_card(card, source_id, source_name, country, base_url):
     if not start or not end:
         return None
     link_node = card if card.name == "a" and card.get("href") else card.find("a", href=True)
-    official_url = urljoin(base_url, link_node["href"]) if link_node else base_url
-    if official_url.startswith("javascript:"):
-        official_url = base_url
+    if not link_node:
+        return None
+    official_url = urljoin(base_url, link_node["href"])
+    if not is_event_detail_url(official_url):
+        return None
     ages = sorted(set(x.upper() if x.lower() != "rising stars" else "RISING STARS"
                       for x in AGE_RE.findall(title + " " + whole_text)))
     city, region = "", ""
@@ -291,8 +313,14 @@ def parse_usta_cards(soup, source_name, base_url):
                     if len(title) >= 8 and not re.search(r"upcoming tournaments|past tournaments|show events", title, re.I):
                         loc = re.search(r"([^,]{2,80}),\s*\d{1,6}\s+[^,]+,\s*([A-Z]{2}),\s*\d{5}", text_value)
                         city, state = (clean(loc.group(1)), loc.group(2)) if loc else ("", "")
+                        detail_link = title_node if title_node.name == "a" and title_node.get("href") else next((a for a in parent.find_all("a", href=True) if is_event_detail_url(urljoin(base_url, a["href"]))), None)
+                        if not detail_link:
+                            break
+                        event_url = urljoin(base_url, detail_link["href"])
+                        if not is_event_detail_url(event_url):
+                            break
                         event = {
-                            "title": title, "officialUrl": urljoin(base_url, title_node.get("href", "")),
+                            "title": title, "officialUrl": event_url,
                             "sourceId": "usta", "sourceName": source_name,
                             "startDate": start, "endDate": end, "entryDeadline": "",
                             "venueName": "", "city": city, "province": "", "state": state,
@@ -349,10 +377,10 @@ def parse_itf_rows(soup, source_name, base_url):
         country = country_map.get(host_clean)
         if not country:
             continue
-        event_url = base_url
-        link = row.find("a", href=True)
-        if link:
-            event_url = urljoin(base_url, link["href"])
+        link = next((a for a in row.find_all("a", href=True) if is_event_detail_url(urljoin(base_url, a["href"]))), None)
+        if not link:
+            continue
+        event_url = urljoin(base_url, link["href"])
         found.append({
             "title": title, "officialUrl": event_url, "sourceId": "itf",
             "sourceName": source_name, "startDate": start, "endDate": end,
@@ -412,6 +440,8 @@ def parse_utr_cards(soup, source_name, base_url, country):
         elif location:
             detected_country = "United States"
         official_url = urljoin(base_url, href)
+        if not is_event_detail_url(official_url):
+            continue
         category = "junior" if re.search(r"\b(junior|boys|girls|U(?:10|12|14|16|18))\b", card_text + " " + title, re.I) else "adult"
         event = {
             "title": title, "officialUrl": official_url, "sourceId": "utr",
