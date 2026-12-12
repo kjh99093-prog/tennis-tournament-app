@@ -252,7 +252,7 @@ export const TournamentCard: React.FC<TournamentCardProps> = ({ tournament }) =>
         </div>
       </div>
 
-      {/* Schedule Dates & Deadlines */}
+      {/* Tournament dates and application due date */}
       <div className={`grid grid-cols-2 gap-2 p-2.5 rounded-xl border text-xs ${
         isCompleted ? 'bg-slate-900/60 border-slate-800 text-slate-400' : 'bg-[#151F24]/60 border-[#354740]/60'
       }`}>
@@ -263,36 +263,23 @@ export const TournamentCard: React.FC<TournamentCardProps> = ({ tournament }) =>
           <div className="flex items-center gap-1 mt-0.5 font-medium">
             <Calendar className="w-3 h-3 text-[#AAB9B3]" />
             <span className={isCompleted ? 'text-slate-400' : 'text-[#F3F5F0]'}>
-              {tournament.startDate.slice(5)} ~ {tournament.endDate.slice(5)}
+              {tournament.startDate && tournament.endDate
+                ? `${tournament.startDate} ~ ${tournament.endDate}`
+                : '—'}
             </span>
           </div>
         </div>
-
-        {tournament.entryDeadline && <div>
+        <div>
           <span className="text-[10px] uppercase text-[#AAB9B3] font-bold tracking-wider block">
-            {t('registration_deadline')}
+            {t('application_due_date')}
           </span>
-          <div className="flex items-center gap-1 mt-0.5">
-            {isCompleted ? (
-              <span className="text-slate-400 font-medium text-[11px] flex items-center gap-1">
-                <CheckCircle2 className="w-3 h-3 text-slate-500" />
-                {t('reg_status_completed')}
-              </span>
-            ) : isDeadlineSoon ? (
-              <span className="text-[#FF5D64] font-bold flex items-center gap-1 text-[11px]">
-                <AlertCircle className="w-3 h-3" />
-                {diffDays === 0 ? t('deadline_today') : t('deadline_left', { days: diffDays })}
-              </span>
-            ) : isDeadlinePassed ? (
-              <span className="text-[#AAB9B3] text-[11px]">{t('deadline_passed')}</span>
-            ) : (
-              <span className="text-[#D5FA63] font-medium flex items-center gap-1 text-[11px]">
-                <Clock className="w-3 h-3" />
-                {t('deadline_left', { days: diffDays })}
-              </span>
-            )}
+          <div className="flex items-center gap-1 mt-0.5 font-medium">
+            <Calendar className="w-3 h-3 text-[#AAB9B3]" />
+            <span className={isCompleted ? 'text-slate-400' : isDeadlinePassed ? 'text-[#AAB9B3]' : 'text-[#F3F5F0]'}>
+              {tournament.entryDeadline || '—'}
+            </span>
           </div>
-        </div>}
+        </div>
       </div>
 
       {/* Bottom actions: Details, Save, Official Link */}
