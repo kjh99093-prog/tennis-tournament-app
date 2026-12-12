@@ -251,6 +251,11 @@ export const DashboardView: React.FC = () => {
         const today = getVancouverToday();
         if (!t.startDate || !t.endDate || t.endDate < today) return false;
 
+        // A known entry deadline before today means the player can no longer register.
+        // If the source has no deadline, keep the event visible because availability is unknown.
+        const entryDeadline = String(t.entryDeadline || '').trim();
+        if (entryDeadline && entryDeadline < today) return false;
+
         // Filter by Junior / Adult category
         if (category === 'junior' && t.category === 'adult') return false;
         if (category === 'adult' && t.category === 'junior') return false;
