@@ -63,13 +63,13 @@ def is_event_detail_url(url):
     if host.endswith("tennisbc.org"):
         return bool(re.match(r"^/events?/[^/]+$", path, re.I))
     if host.endswith("itftennis.com"):
-        return bool(re.match(r"^/en/tournament/[^/]+/[^/]+/20\\d{2}/[^/]+$", path, re.I))
+        return bool(re.match(r"^/en/tournament/[^/]+/[^/]+/20\d{2}/[^/]+$", path, re.I))
     if host.endswith("playtennis.usta.com"):
         return bool(re.match(r"^/(?:competitions/USTA/Tournaments/overview|USTA/Tournaments/events)/[0-9a-f-]{20,}$", path, re.I))
     if host.endswith("utrsports.net"):
-        return bool(re.match(r"^/events/\\d+$", path, re.I))
+        return bool(re.match(r"^/events/\d+$", path, re.I))
     if host.endswith("tournamentsoftware.com"):
-        if re.match(r"^/sport/tournament\\.aspx$", path, re.I):
+        if re.match(r"^/sport/tournament\.aspx$", path, re.I):
             return bool(parse_qs(parsed.query).get("id"))
         if re.match(r"^/box-ladder/[0-9a-f-]{30,}$", path, re.I):
             return True
