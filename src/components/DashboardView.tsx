@@ -316,9 +316,9 @@ export const DashboardView: React.FC = () => {
         t.fitScoreAvailable &&
         Boolean(t.startDate && t.endDate) &&
         t.endDate >= today &&
-        // Missing deadlines are not proof that registration is still open.
-        Boolean(String(t.entryDeadline || '').trim()) &&
-        String(t.entryDeadline).trim() >= today
+        // A missing deadline is unknown, not an automatic reason to hide the event.
+        // Only exclude the event when a known deadline has already passed.
+        (!String(t.entryDeadline || '').trim() || String(t.entryDeadline).trim() >= today)
       )
       .filter((t: any) => category === 'junior' ? t.category !== 'adult' : t.category !== 'junior')
       .sort((a: any, b: any) => b.fitScore - a.fitScore || String(a.startDate || '9999').localeCompare(String(b.startDate || '9999')))[0];
