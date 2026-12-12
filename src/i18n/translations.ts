@@ -195,7 +195,10 @@ export const translations = {
     tab_upcoming: "Starting Soon",
     tab_all_events: "All Events",
     spotlight_title: "Top Recommended for You",
-    spotlight_badge: "High Fit Pick"
+    spotlight_badge: "High Fit Pick",
+    no_recommendation_subtitle: "No suitable upcoming tournament found",
+    no_recommendation_message: "No recommended tournaments are available. Please check your profile settings.",
+    check_profile_settings: "Check Profile Settings"
   },
   ko: {
     // Brand & Navigation
@@ -391,7 +394,10 @@ export const translations = {
     tab_upcoming: "개막 임박",
     tab_all_events: "전체 대회",
     spotlight_title: "선수 맞춤 추천 대회",
-    spotlight_badge: "우선 추천"
+    spotlight_badge: "우선 추천",
+    no_recommendation_subtitle: "추천할 만한 예정 대회가 없습니다",
+    no_recommendation_message: "추천 경기가 없습니다. 프로필 설정을 확인해주세요.",
+    check_profile_settings: "프로필 설정 확인"
   },
   'zh-CN': {
     // Brand & Navigation
@@ -580,7 +586,10 @@ export const translations = {
     standalone_note: "独立通用备忘",
     note_tags_label: "标签 (以逗号分隔)",
     events_count: "{count} 项赛事",
-    platforms_count: "{count} 个官方平台"
+    platforms_count: "{count} 个官方平台",
+    no_recommendation_subtitle: "暂无合适的即将举行的赛事",
+    no_recommendation_message: "目前没有推荐赛事。请检查您的个人资料设置。",
+    check_profile_settings: "检查个人资料设置"
   }
 };
 
