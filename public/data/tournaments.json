@@ -362,7 +362,7 @@
     },
     {
       "title": "Burlington-Hamilton Community Tennis League - Winter Session 1",
-      "officialUrl": "https://tc.tournamentsoftware.com/box-ladder/0c20d703-0a0a-4f88-883c-8ffbaf332702/entry",
+      "officialUrl": "https://tc.tournamentsoftware.com/box-ladder/0c20d703-0a0a-4f88-883c-8ffbaf332702",
       "sourceId": "tennis-canada",
       "sourceName": "Tennis Canada",
       "startDate": "2026-12-02",
@@ -401,7 +401,7 @@
     },
     {
       "title": "London Community Tennis League - Winter Session 1",
-      "officialUrl": "https://tc.tournamentsoftware.com/box-ladder/e87a9a8a-b6f2-4794-be8e-d1ca03ec846e/entry",
+      "officialUrl": "https://tc.tournamentsoftware.com/box-ladder/e87a9a8a-b6f2-4794-be8e-d1ca03ec846e",
       "sourceId": "tennis-canada",
       "sourceName": "Tennis Canada",
       "startDate": "2026-12-02",
@@ -421,7 +421,7 @@
     },
     {
       "title": "Markham-Richmond Hill Community Tennis League - Winter Session 1",
-      "officialUrl": "https://tc.tournamentsoftware.com/box-ladder/3856f5cf-be4c-45f6-ad50-4e8458c5f22e/entry",
+      "officialUrl": "https://tc.tournamentsoftware.com/box-ladder/3856f5cf-be4c-45f6-ad50-4e8458c5f22e",
       "sourceId": "tennis-canada",
       "sourceName": "Tennis Canada",
       "startDate": "2026-12-02",
@@ -441,7 +441,7 @@
     },
     {
       "title": "Mississauga-Oakville Community Tennis League - Winter Session 1",
-      "officialUrl": "https://tc.tournamentsoftware.com/box-ladder/412a9222-b978-4bd6-9ef4-620b69292f94/entry",
+      "officialUrl": "https://tc.tournamentsoftware.com/box-ladder/412a9222-b978-4bd6-9ef4-620b69292f94",
       "sourceId": "tennis-canada",
       "sourceName": "Tennis Canada",
       "startDate": "2026-12-02",
@@ -461,7 +461,7 @@
     },
     {
       "title": "Ottawa Community Tennis League - Winter Session 1",
-      "officialUrl": "https://tc.tournamentsoftware.com/box-ladder/b6286938-8923-4b17-915c-27e24a100c60/entry",
+      "officialUrl": "https://tc.tournamentsoftware.com/box-ladder/b6286938-8923-4b17-915c-27e24a100c60",
       "sourceId": "tennis-canada",
       "sourceName": "Tennis Canada",
       "startDate": "2026-12-02",
@@ -481,7 +481,7 @@
     },
     {
       "title": "Toronto Downtown Community Tennis League - Winter Session 1",
-      "officialUrl": "https://tc.tournamentsoftware.com/box-ladder/3a15f497-4bc0-4c87-a53b-4b7d45fb53cb/entry",
+      "officialUrl": "https://tc.tournamentsoftware.com/box-ladder/3a15f497-4bc0-4c87-a53b-4b7d45fb53cb",
       "sourceId": "tennis-canada",
       "sourceName": "Tennis Canada",
       "startDate": "2026-12-02",
@@ -501,7 +501,7 @@
     },
     {
       "title": "Toronto East Community Tennis League - Winter Session 1",
-      "officialUrl": "https://tc.tournamentsoftware.com/box-ladder/aa131535-4d4d-49e3-8162-678dd8ab39f2/entry",
+      "officialUrl": "https://tc.tournamentsoftware.com/box-ladder/aa131535-4d4d-49e3-8162-678dd8ab39f2",
       "sourceId": "tennis-canada",
       "sourceName": "Tennis Canada",
       "startDate": "2026-12-02",
@@ -521,7 +521,7 @@
     },
     {
       "title": "Toronto West Community Tennis League - Winter Session 1",
-      "officialUrl": "https://tc.tournamentsoftware.com/box-ladder/2a3f9ad4-60fa-4d00-b67a-7dad91758b7c/entry",
+      "officialUrl": "https://tc.tournamentsoftware.com/box-ladder/2a3f9ad4-60fa-4d00-b67a-7dad91758b7c",
       "sourceId": "tennis-canada",
       "sourceName": "Tennis Canada",
       "startDate": "2026-12-02",
@@ -1136,7 +1136,7 @@
     },
     {
       "title": "Level 1: Orange Bowl International Tennis Championship (16 & Under)",
-      "officialUrl": "https://playtennis.usta.com/competitions/USTA/Tournaments/",
+      "officialUrl": "https://playtennis.usta.com/competitions/USTA/Tournaments/overview/7144A893-1045-436C-904A-2F9B1FC4E291",
       "sourceId": "usta",
       "sourceName": "USTA Tournaments",
       "startDate": "2026-12-06",
@@ -1270,7 +1270,7 @@
     },
     {
       "title": "Level 2: USTA/World Tennis Masters Championship (55-95)",
-      "officialUrl": "https://playtennis.usta.com/competitions/USTA/Tournaments/",
+      "officialUrl": "https://playtennis.usta.com/competitions/USTA/Tournaments/overview/95597E77-F306-498D-A5B5-8090ABDB3DA0",
       "sourceId": "usta",
       "sourceName": "USTA Tournaments",
       "startDate": "2026-12-10",
@@ -1289,7 +1289,7 @@
     },
     {
       "title": "Level 2: USTA/World Tennis Masters Championship (Open, 30-50)",
-      "officialUrl": "https://playtennis.usta.com/competitions/USTA/Tournaments/",
+      "officialUrl": "",
       "sourceId": "usta",
       "sourceName": "USTA Tournaments",
       "startDate": "2026-12-10",
