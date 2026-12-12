@@ -211,7 +211,8 @@ export const translations = {
     nav_notes: "매치 노트",
     category_junior: "주니어",
     category_adult: "성인부",
-    category_selector_label: "선수 서킷",
+    category_selector_label: "선수 구분",
+    profile_category_help: "이 프로필을 성인 선수 또는 주니어 선수 중 어떤 유형으로 사용할지 선택하세요.",
     language_toggle_label: "언어 설정",
     
     // Fit Score
