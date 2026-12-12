@@ -117,7 +117,25 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         if (!Array.isArray(data.events)) throw new Error('Tournament JSON does not contain an events array');
 
         const mapped: Tournament[] = data.events
-          .filter((event: any) => event && typeof event.title === 'string' && event.title.trim() && event.officialUrl)
+          .filter((event: any) => {
+            if (!event || typeof event.title !== 'string' || !event.title.trim() || !event.officialUrl) return false;
+            try {
+              const url = new URL(event.officialUrl);
+              const path = url.pathname.replace(/\/$/, '');
+              const host = url.hostname.toLowerCase();
+              if (host.endsWith('tennisbc.org')) return /^\/events?\/[^/]+$/i.test(path);
+              if (host.endsWith('itftennis.com')) return /^\/en\/tournament\/[^/]+\/[^/]+\/20\d{2}\/[^/]+$/i.test(path);
+              if (host.endsWith('playtennis.usta.com')) return /^\/(competitions\/USTA\/Tournaments\/overview|USTA\/Tournaments\/events)\/[0-9a-f-]{20,}$/i.test(path);
+              if (host.endsWith('utrsports.net')) return /^\/events\/\d+$/i.test(path);
+              if (host.endsWith('tournamentsoftware.com')) {
+                if (/^\/sport\/tournament\.aspx$/i.test(path)) return Boolean(url.searchParams.get('id'));
+                if (/^\/box-ladder\/[0-9a-f-]{30,}$/i.test(path)) return true;
+              }
+              return false;
+            } catch {
+              return false;
+            }
+          })
           .map((event: any, index: number): Tournament | null => {
             const ages: string[] = Array.isArray(event.ageDivisions) ? event.ageDivisions : [];
             const eventText = String(event.title || '') + ' ' + String(event.tags || '') + ' ' + ages.join(' ');
