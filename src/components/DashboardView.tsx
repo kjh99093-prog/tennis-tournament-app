@@ -394,12 +394,12 @@ export const DashboardView: React.FC = () => {
               <span className="best-fit-icon flex h-9 w-9 items-center justify-center rounded-xl">✦</span>
               <div>
                 <p className="best-fit-eyebrow text-[11px] uppercase tracking-[0.14em] font-extrabold">RECOMMENDATIONS</p>
-                <p className="best-fit-subtitle mt-0.5 text-xs">No suitable upcoming tournament found</p>
+                <p className="best-fit-subtitle mt-0.5 text-xs">{t('no_recommendation_subtitle')}</p>
               </div>
             </div>
-            <p className="mt-3 text-sm text-[#F3F5F0]">추천 경기가 없습니다. 프로필 설정을 확인해주세요.</p>
+            <p className="mt-3 text-sm text-[#F3F5F0]">{t('no_recommendation_message')}</p>
             <button type="button" onClick={() => setActiveTab('profile')} className="mt-3 rounded-xl bg-[#D5FA63] px-4 py-2.5 text-sm font-bold text-[#151F24] hover:brightness-95 transition">
-              Check Profile Settings
+              {t('check_profile_settings')}
             </button>
           </div>
         )}
