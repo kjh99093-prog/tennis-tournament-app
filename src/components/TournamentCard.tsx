@@ -258,7 +258,7 @@ export const TournamentCard: React.FC<TournamentCardProps> = ({ tournament }) =>
       }`}>
         <div>
           <span className="text-[10px] uppercase text-[#AAB9B3] font-bold tracking-wider block">
-            {t('dates')}
+            {t('tournament_dates')}
           </span>
           <div className="flex items-center gap-1 mt-0.5 font-medium">
             <Calendar className="w-3 h-3 text-[#AAB9B3]" />
@@ -270,7 +270,7 @@ export const TournamentCard: React.FC<TournamentCardProps> = ({ tournament }) =>
 
         {tournament.entryDeadline && <div>
           <span className="text-[10px] uppercase text-[#AAB9B3] font-bold tracking-wider block">
-            {t('deadline')}
+            {t('registration_deadline')}
           </span>
           <div className="flex items-center gap-1 mt-0.5">
             {isCompleted ? (
