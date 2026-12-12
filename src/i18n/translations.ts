@@ -394,10 +394,7 @@ export const translations = {
     tab_upcoming: "개막 임박",
     tab_all_events: "전체 대회",
     spotlight_title: "선수 맞춤 추천 대회",
-    spotlight_badge: "우선 추천",
-    no_recommendation_subtitle: "추천할 만한 예정 대회가 없습니다",
-    no_recommendation_message: "추천 경기가 없습니다. 프로필 설정을 확인해주세요.",
-    check_profile_settings: "프로필 설정 확인"
+    spotlight_badge: "우선 추천"
   },
   'zh-CN': {
     // Brand & Navigation
