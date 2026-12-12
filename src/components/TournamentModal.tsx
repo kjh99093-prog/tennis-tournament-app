@@ -187,17 +187,17 @@ export const TournamentModal: React.FC = () => {
             {(activeModalTournament.startDate || activeModalTournament.endDate || activeModalTournament.entryDeadline) && (
               <div className="p-3 rounded-xl bg-[#293B35] border border-[#354740] space-y-1">
                 <span className="text-[10px] uppercase font-bold text-[#AAB9B3] tracking-wider flex items-center gap-1">
-                  <Calendar className="w-3 h-3 text-[#D5FA63]" /> {t('dates')}{activeModalTournament.entryDeadline ? ` & ${t('deadline')}` : ''}
+                  <Calendar className="w-3 h-3 text-[#D5FA63]" /> {t('tournament_dates')}
                 </span>
                 {(activeModalTournament.startDate || activeModalTournament.endDate) && (
                   <p className="text-[#F3F5F0]">
-                    <strong className="text-[#AAB9B3] font-normal">{t('dates')}: </strong>
+                    <strong className="text-[#AAB9B3] font-normal">{t('tournament_dates')}: </strong>
                     {[activeModalTournament.startDate, activeModalTournament.endDate].filter(Boolean).join(' to ')}
                   </p>
                 )}
                 {activeModalTournament.entryDeadline && (
                   <p className="text-[#FF5D64] font-semibold">
-                    <strong className="text-[#AAB9B3] font-normal">{t('deadline')}: </strong>
+                    <strong className="text-[#AAB9B3] font-normal">{t('registration_deadline')}: </strong>
                     {activeModalTournament.entryDeadline}
                   </p>
                 )}
