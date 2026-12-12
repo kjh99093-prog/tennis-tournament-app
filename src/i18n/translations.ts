@@ -12,6 +12,7 @@ export const translations = {
     category_junior: "Junior",
     category_adult: "Adult",
     category_selector_label: "Player Circuit",
+    profile_category_help: "Choose whether this profile is for an adult or junior player.",
     language_toggle_label: "Language",
     
     // Fit Score
@@ -407,6 +408,7 @@ export const translations = {
     category_junior: "青少年",
     category_adult: "成人",
     category_selector_label: "选手组别",
+    profile_category_help: "请选择此资料属于成人球员还是青少年球员。",
     language_toggle_label: "界面语言",
     
     // Fit Score
