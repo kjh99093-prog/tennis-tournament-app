@@ -324,9 +324,11 @@ export const DashboardView: React.FC = () => {
         // Recommendations are for tournaments that have not started yet.
         // In-progress events remain discoverable in the tournament list, but are not "upcoming" recommendations.
         t.startDate > today &&
-        // Recommendations require a known application deadline that is still open today.
-        Boolean(String(t.entryDeadline || '').trim()) &&
-        String(t.entryDeadline).trim() >= today &&
+        // If a source provides a deadline, it must still be open.
+        // Missing deadlines are unknown, not automatically closed; exclude only events
+        // whose source explicitly says registration is closed.
+        (!String(t.entryDeadline || '').trim() || String(t.entryDeadline).trim() >= today) &&
+        !/registration\\s+closed|entries\\s+closed|closed\\s+for\\s+registration/i.test(String(t.title || '')) &&
         t.endDate >= t.startDate
       )
       .filter((t: any) => category === 'junior' ? t.category !== 'adult' : t.category !== 'junior')
