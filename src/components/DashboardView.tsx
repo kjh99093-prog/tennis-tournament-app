@@ -377,7 +377,7 @@ export const DashboardView: React.FC = () => {
                 <div className="min-w-0 flex-1">
                   <h2 className="best-fit-title text-base sm:text-lg font-extrabold leading-snug">{recommendedTournament.title}</h2>
                   <p className="best-fit-meta mt-1.5 text-sm">{[recommendedTournament.city, recommendedTournament.stateProvince].filter(Boolean).join(', ')}</p>
-                  <p className="best-fit-date mt-2 text-xs">{t('dates')}: {recommendedTournament.startDate} ~ {recommendedTournament.endDate}</p>
+                  <p className="best-fit-date mt-2 text-xs">{t('tournament_dates')}: {recommendedTournament.startDate} ~ {recommendedTournament.endDate}</p>
                 </div>
                 <div className="shrink-0 rounded-xl border border-[#D5FA63]/40 bg-[#D5FA63] px-3 py-2 text-center text-[#151F24]">
                   <span className="block text-2xl font-black">{recommendedTournament.fitScore}%</span>
