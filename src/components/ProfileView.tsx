@@ -33,6 +33,7 @@ export const ProfileView: React.FC<{ onLogout: () => Promise<void> | void }> = (
   const handleSaveProfile = (e: React.FormEvent) => {
     e.preventDefault();
     updatePlayerProfile(formData);
+    setCategory(formData.category);
     setShowSavedToast(true);
     setTimeout(() => setShowSavedToast(false), 3000);
   };
@@ -123,6 +124,32 @@ export const ProfileView: React.FC<{ onLogout: () => Promise<void> | void }> = (
               <User className="w-4 h-4 text-[#D5FA63]" />
               <span>{t('profile_title')}</span>
             </h3>
+
+            <div className="space-y-2">
+              <label className="text-xs text-[#AAB9B3] font-semibold block">
+                {t('category_selector_label')}
+              </label>
+              <div className="grid grid-cols-2 gap-2">
+                {(['adult', 'junior'] as const).map((option) => (
+                  <button
+                    key={option}
+                    type="button"
+                    onClick={() => setFormData({ ...formData, category: option })}
+                    aria-pressed={formData.category === option}
+                    className={`rounded-xl border px-4 py-3 text-sm font-bold transition-all ${
+                      formData.category === option
+                        ? 'border-[#D5FA63] bg-[#D5FA63] text-[#151F24]'
+                        : 'border-[#354740] bg-[#151F24] text-[#AAB9B3] hover:text-[#F3F5F0]'
+                    }`}
+                  >
+                    {t(option === 'adult' ? 'category_adult' : 'category_junior')}
+                  </button>
+                ))}
+              </div>
+              <p className="text-[11px] text-[#AAB9B3]">
+                {t('profile_category_help')}
+              </p>
+            </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
               {/* Name */}
